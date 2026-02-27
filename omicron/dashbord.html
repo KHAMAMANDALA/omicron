@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Omicron Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <button id="sidebarClose" class="sidebar-close">✕</button>
+      <div class="logo">
+        <img src="assets/omicron.jpg" alt="Omicron Logo">
+        <h2>Omicron</h2>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#overview">Dashboard</a></li>
+          <li><a href="#users">Users</a></li>
+          <li><a href="#notifications">Notifications</a></li>
+          <li><a href="#messages">Global Messages</a></li>
+          <li><a href="#reports">Reports</a></li>
+          <li><a href="#help">Help</a></li>
+          <li><a href="#analytics">Analytics</a></li>
+          <li><a href="#settings">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="hamburger">☰</button>
+        <h1>Welcome, Mada</h1>
+        <button id="logoutBtn">Logout</button>
+      </header>
+
+      <section id="overview" class="card">
+        <h2>Quick Stats</h2>
+        <div class="stats-grid">
+          <div class="stat-box">Total Users: <span id="totalUsers">Loading...</span></div>
+          <div class="stat-box">Active Today: <span id="activeUsers">Loading...</span></div>
+          <div class="stat-box">Reports Pending: <span id="pendingReports">Loading...</span></div>
+        </div>
+      </section>
+
+      <section id="users" class="card">
+        <h2>User Management</h2>
+        <table id="usersTable">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="3">Loading users...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="notifications" class="card" style="display: none;">
+        <h2>Global Notifications</h2>
+        <div id="notificationsContent">
+          <div style="margin-bottom: 20px; padding: 15px; background: #333; border-radius: 8px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #00d4ff;">Send notification to:</label>
+            
+            <div style="margin-bottom: 10px;">
+              <label style="margin-right: 15px;">
+                <input type="radio" name="targetType" value="all" checked style="margin-right: 5px;"> All Users
+              </label>
+              <label>
+                <input type="radio" name="targetType" value="specific" style="margin-right: 5px;"> Specific Users
+              </label>
+            </div>
+            
+            <div id="userSelectionBox" style="display: none; border: 1px solid #444; border-radius: 5px; background: #222; max-height: 200px; overflow-y: auto;">
+              <input type="text" id="userSearch" placeholder="Search users..." style="width: 100%; padding: 8px; border: none; background: #333; color: #fff; border-bottom: 1px solid #444;">
+              <div id="usersList" style="padding: 5px;"></div>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label for="notificationText" style="display: block; margin-bottom: 8px; font-weight: bold; color: #00d4ff;">Message:</label>
+            <textarea id="notificationText" placeholder="Enter notification message..." rows="4" style="width: 100%; padding: 10px; border: 1px solid #444; background: #222; color: #fff; border-radius: 5px; resize: vertical;"></textarea>
+          </div>
+          
+          <button id="sendNotificationBtn" style="padding: 12px 25px; background: #00d4ff; border: none; border-radius: 5px; color: #000; cursor: pointer; font-weight: bold; font-size: 14px;">Send Notification</button>
+          
+          <h3 style="margin-top: 30px; color: #00d4ff;">Sent Notifications</h3>
+          <table id="notificationsTable">
+            <thead>
+              <tr>
+                <th>Message</th>
+                <th>Target</th>
+                <th>Sent Time</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="4">Loading notifications...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="messages" class="card" style="display: none;">
+        <h2>Global Messages</h2>
+        <div id="messagesContent">
+          
+          <!-- Send Global Message -->
+          <div style="margin-bottom: 30px; padding: 20px; background: #333; border-radius: 8px;">
+            <h3 style="color: #00d4ff; margin-top: 0;">Send Global Message</h3>
+            
+            <div style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #00d4ff;">Message:</label>
+              <textarea id="globalMessageText" placeholder="Enter your global message..." rows="4" style="width: 100%; padding: 10px; border: 1px solid #444; background: #222; color: #fff; border-radius: 5px; resize: vertical;"></textarea>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #00d4ff;">Attachments (optional):</label>
+              <input type="file" id="messageAttachments" multiple accept="image/*,video/*,.pdf,.doc,.docx,.txt" style="padding: 8px; border: 1px solid #444; background: #222; color: #fff; border-radius: 4px; width: 100%;">
+              <small style="color: #888; display: block; margin-top: 5px;">Supported: Images, Videos, PDF, Documents (Max 10MB each)</small>
+            </div>
+            
+            <button id="sendGlobalMessageBtn" style="padding: 12px 25px; background: #00d4ff; border: none; border-radius: 5px; color: #000; cursor: pointer; font-weight: bold; font-size: 14px;">Send Global Message</button>
+          </div>
+          
+          <!-- Sent Messages List -->
+          <div style="padding: 20px; background: #333; border-radius: 8px;">
+            <h3 style="color: #00d4ff; margin-top: 0;">Sent Global Messages</h3>
+            <table id="globalMessagesTable">
+              <thead>
+                <tr>
+                  <th>Message</th>
+                  <th>Attachments</th>
+                  <th>Sent Time</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="4">Loading messages...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="reports" class="card" style="display: none;">
+        <h2>User Reports</h2>
+        <div id="reportsContent">
+          <table id="reportsTable">
+            <thead>
+              <tr>
+                <th>Reported User</th>
+                <th>Report Title</th>
+                <th>Reason</th>
+                <th>Report Count</th>
+                <th>Latest Report</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="6">Loading reports...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="help" class="card" style="display: none;">
+        <h2>Help & Support Tickets</h2>
+        <div id="helpContent">
+          <table id="helpTable">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="6">Loading help tickets...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="analytics" class="card" style="display: none;">
+        <h2>Analytics</h2>
+        <div id="analyticsContent">
+          <p>Analytics dashboard coming soon...</p>
+        </div>
+      </section>
+
+      <section id="settings" class="card" style="display: none;">
+        <h2>Admin Settings</h2>
+        <div id="settingsContent">
+          
+          <!-- Create Admin Account -->
+          <div style="margin-bottom: 30px; padding: 20px; background: #333; border-radius: 8px;">
+            <h3 style="color: #00d4ff; margin-top: 0;">Create Admin Account</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: end;">
+              <div>
+                <label style="display: block; margin-bottom: 5px;">Email:</label>
+                <input type="email" id="adminEmail" placeholder="admin@example.com" style="padding: 8px; border: 1px solid #444; background: #222; color: #fff; border-radius: 4px; width: 200px;">
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 5px;">Password:</label>
+                <input type="password" id="adminPassword" placeholder="Password" style="padding: 8px; border: 1px solid #444; background: #222; color: #fff; border-radius: 4px; width: 150px;">
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 5px;">Role:</label>
+                <select id="adminRole" style="padding: 8px; border: 1px solid #444; background: #222; color: #fff; border-radius: 4px;">
+                  <option value="admin">Admin</option>
+                  <option value="superadmin">Super Admin</option>
+                </select>
+              </div>
+              <button id="createAdminBtn" style="padding: 8px 15px; background: #00d4ff; border: none; border-radius: 4px; color: #000; cursor: pointer;">Create Admin</button>
+            </div>
+          </div>
+
+          <!-- Promote User to Super Admin -->
+          <div style="margin-bottom: 30px; padding: 20px; background: #333; border-radius: 8px;">
+            <h3 style="color: #00d4ff; margin-top: 0;">Promote User to Super Admin</h3>
+            <div style="display: flex; gap: 10px; align-items: end;">
+              <div>
+                <label style="display: block; margin-bottom: 5px;">Select User:</label>
+                <select id="promoteUserSelect" style="padding: 8px; border: 1px solid #444; background: #222; color: #fff; border-radius: 4px; width: 250px;">
+                  <option value="">Loading users...</option>
+                </select>
+              </div>
+              <button id="promoteUserBtn" style="padding: 8px 15px; background: #ff8800; border: none; border-radius: 4px; color: #fff; cursor: pointer;">Promote to Super Admin</button>
+            </div>
+          </div>
+
+          <!-- Current Admins List -->
+          <div style="padding: 20px; background: #333; border-radius: 8px;">
+            <h3 style="color: #00d4ff; margin-top: 0;">Current Admins</h3>
+            <table id="adminsTable" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="4">Loading admins...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

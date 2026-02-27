@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Promote User to Admin</title>
+</head>
+<body>
+    <h2>Promote User to Admin</h2>
+    <form id="promoteAdminForm">
+        <input type="email" id="userEmail" placeholder="User Email" required><br><br>
+        <button type="submit">Promote to Admin</button>
+    </form>
+    <p id="message"></p>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, query, where, getDocs, doc, updateDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+
+        const firebaseConfig = {
+            apiKey: 'AIzaSyBUUFSct407qcNv806NjYfaguejAIqvtLw',
+            appId: '1:277223665493:web:77da0558d7172d396689dc',
+            messagingSenderId: '277223665493',
+            projectId: 'omicron-b4a9b',
+            authDomain: 'omicron-b4a9b.firebaseapp.com',
+            storageBucket: 'omicron-b4a9b.firebasestorage.app',
+            measurementId: 'G-3C6C11R915',
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Check if user is authenticated and is admin
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                document.getElementById('message').innerHTML = '<span style="color: red;">Please log in first</span>';
+                document.getElementById('promoteAdminForm').style.display = 'none';
+                return;
+            }
+
+            try {
+                const userDoc = await getDoc(doc(db, 'users', user.uid));
+                if (!userDoc.exists() || userDoc.data().role !== 'admin') {
+                    document.getElementById('message').innerHTML = '<span style="color: red;">Access denied. Admin privileges required.</span>';
+                    document.getElementById('promoteAdminForm').style.display = 'none';
+                }
+            } catch (error) {
+                document.getElementById('message').innerHTML = '<span style="color: red;">Error checking permissions: ' + error.message + '</span>';
+            }
+        });
+
+        document.getElementById('promoteAdminForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('userEmail').value;
+            const message = document.getElementById('message');
+
+            try {
+                // Find user by email
+                const usersRef = collection(db, 'users');
+                const q = query(usersRef, where('email', '==', email));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    message.style.color = 'red';
+                    message.textContent = 'User not found with email: ' + email;
+                    return;
+                }
+
+                // Update user role to admin
+                const userDoc = querySnapshot.docs[0];
+                await updateDoc(doc(db, 'users', userDoc.id), {
+                    role: 'admin',
+                    promotedAt: new Date()
+                });
+
+                message.style.color = 'green';
+                message.textContent = 'User promoted to admin successfully! Email: ' + email;
+            } catch (error) {
+                message.style.color = 'red';
+                message.textContent = 'Error: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>
