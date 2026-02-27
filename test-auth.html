@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Firebase Auth</title>
+</head>
+<body>
+    <h2>Test Firebase Authentication</h2>
+    <div>
+        <input type="email" id="testEmail" placeholder="Email" value="admin@omicron.com">
+        <input type="password" id="testPassword" placeholder="Password" value="admin123">
+        <button onclick="testLogin()">Test Login</button>
+    </div>
+    <div id="result"></div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+
+        const firebaseConfig = {
+            apiKey: 'AIzaSyBUUFSct407qcNv806NjYfaguejAIqvtLw',
+            appId: '1:277223665493:web:77da0558d7172d396689dc',
+            messagingSenderId: '277223665493',
+            projectId: 'omicron-b4a9b',
+            authDomain: 'omicron-b4a9b.firebaseapp.com',
+            storageBucket: 'omicron-b4a9b.firebasestorage.app',
+            measurementId: 'G-3C6C11R915',
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        window.testLogin = async function() {
+            const email = document.getElementById('testEmail').value;
+            const password = document.getElementById('testPassword').value;
+            const result = document.getElementById('result');
+
+            result.innerHTML = 'Testing...';
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                result.innerHTML = `<div style="color: green;">SUCCESS! User: ${userCredential.user.email}</div>`;
+                console.log('Login successful:', userCredential);
+            } catch (error) {
+                result.innerHTML = `<div style="color: red;">ERROR: ${error.code} - ${error.message}</div>`;
+                console.error('Login error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

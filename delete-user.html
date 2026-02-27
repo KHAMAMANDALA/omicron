@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete User</title>
+</head>
+<body>
+    <h2>Delete User</h2>
+    <form id="deleteUserForm">
+        <input type="email" id="userEmail" placeholder="User Email" required><br><br>
+        <button type="submit">Delete User</button>
+    </form>
+    <p id="message"></p>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, query, where, getDocs, doc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: 'AIzaSyBUUFSct407qcNv806NjYfaguejAIqvtLw',
+            appId: '1:277223665493:web:77da0558d7172d396689dc',
+            messagingSenderId: '277223665493',
+            projectId: 'omicron-b4a9b',
+            authDomain: 'omicron-b4a9b.firebaseapp.com',
+            storageBucket: 'omicron-b4a9b.firebasestorage.app',
+            measurementId: 'G-3C6C11R915',
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        document.getElementById('deleteUserForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('userEmail').value;
+            const message = document.getElementById('message');
+
+            try {
+                const usersRef = collection(db, 'users');
+                const q = query(usersRef, where('email', '==', email));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    message.style.color = 'red';
+                    message.textContent = 'User not found with email: ' + email;
+                    return;
+                }
+
+                const userDoc = querySnapshot.docs[0];
+                await deleteDoc(doc(db, 'users', userDoc.id));
+
+                message.style.color = 'green';
+                message.textContent = 'User deleted successfully! Email: ' + email;
+                document.getElementById('userEmail').value = '';
+            } catch (error) {
+                message.style.color = 'red';
+                message.textContent = 'Error: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>
